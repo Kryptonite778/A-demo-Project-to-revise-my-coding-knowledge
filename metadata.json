@@ -1,0 +1,6 @@
+{
+  "name": "Romantic Stage Journey",
+  "description": "A romantic, interactive 5-stage experience featuring creative mini-games, smooth transitions, and a heartfelt final message.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
