@@ -97,12 +97,6 @@ export default function Stage2CloudCollector({ onNext }: Stage2CloudCollectorPro
             Catch floating wisps to capture memories drifting in the wind.
           </p>
         </div>
-        <div className="shrink-0">
-          <div className="bg-[#fdf1ee] text-[#d68f86] border border-[#f5ded7] shadow-sm rounded-xl p-2.5 flex flex-col items-center justify-center leading-tight flex-shrink-0 min-w-[80px] select-none">
-            <span className="font-display text-[9px] uppercase font-black tracking-widest text-[#d68f86]/90 whitespace-nowrap">Remaining</span>
-            <span className="font-mono text-xs font-black text-[#d68f86] mt-0.5">{remainingCount}</span>
-          </div>
-        </div>
       </div>
 
       {/* Active Cloud Sky Area */}

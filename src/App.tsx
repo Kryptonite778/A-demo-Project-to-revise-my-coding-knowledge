@@ -1,11 +1,14 @@
-import React, { useState } from "react";
+import React, { useState, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { STAGES } from "./types";
-import Stage0TheAsk from "./components/Stage0TheAsk";
-import Stage1SkippingStones from "./components/Stage1SkippingStones";
-import Stage2CloudCollector from "./components/Stage2CloudCollector";
-import Stage3Constellations from "./components/Stage3Constellations";
-import Stage4FinalMessage from "./components/Stage4FinalMessage";
+
+// Dynamic Code-Splitting of game stages to accelerate initial page loading speeds
+const Stage0TheAsk = lazy(() => import("./components/Stage0TheAsk"));
+const Stage1SkippingStones = lazy(() => import("./components/Stage1SkippingStones"));
+const Stage2CloudCollector = lazy(() => import("./components/Stage2CloudCollector"));
+const Stage3Constellations = lazy(() => import("./components/Stage3Constellations"));
+const Stage4FinalMessage = lazy(() => import("./components/Stage4FinalMessage"));
+
 import LoveMeter from "./components/LoveMeter";
 import AmbientMusicPlayer from "./components/AmbientMusicPlayer";
 import { Heart, Waves, Cloud, Star, Mail, Sparkles } from "lucide-react";
@@ -67,20 +70,37 @@ export default function App() {
   };
 
   const renderCurrentStage = () => {
-    switch (stage) {
-      case 0:
-        return <Stage0TheAsk onNext={handleNextStage} />;
-      case 1:
-        return <Stage1SkippingStones onNext={handleNextStage} />;
-      case 2:
-        return <Stage2CloudCollector onNext={handleNextStage} />;
-      case 3:
-        return <Stage3Constellations onNext={handleNextStage} />;
-      case 4:
-        return <Stage4FinalMessage onReset={handleReset} />;
-      default:
-        return <Stage0TheAsk onNext={handleNextStage} />;
-    }
+    return (
+      <Suspense
+        fallback={
+          <div className="w-full h-full flex items-center justify-center min-h-[300px]">
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-7 h-7 rounded-full border-2 border-[#375f49] border-t-transparent animate-spin" />
+              <span className="text-[11px] font-sans text-stone-500 tracking-wider uppercase font-black animate-pulse">
+                Loading Studio watercolor stage...
+              </span>
+            </div>
+          </div>
+        }
+      >
+        {(() => {
+          switch (stage) {
+            case 0:
+              return <Stage0TheAsk onNext={handleNextStage} />;
+            case 1:
+              return <Stage1SkippingStones onNext={handleNextStage} />;
+            case 2:
+              return <Stage2CloudCollector onNext={handleNextStage} />;
+            case 3:
+              return <Stage3Constellations onNext={handleNextStage} />;
+            case 4:
+              return <Stage4FinalMessage onReset={handleReset} />;
+            default:
+              return <Stage0TheAsk onNext={handleNextStage} />;
+          }
+        })()}
+      </Suspense>
+    );
   };
 
   return (
@@ -136,33 +156,8 @@ export default function App() {
             </AnimatePresence>
           </div>
 
-        {/* Elegant Ghibli-themed Footer */}
-        <div className="w-full flex flex-col sm:flex-row justify-between items-center gap-4 mt-2 z-10 pt-3.5 border-t border-[#dfd4c5]/60">
-          <div className="flex flex-col gap-0.5 items-center sm:items-start text-center sm:text-left">
-            <span className="text-[11px] text-[#5b876e] uppercase font-bold tracking-wider font-display">Studio Ghibli Theme</span>
-            <div className="flex gap-1.5 items-center">
-              <div className="w-2 h-2 rounded-full bg-[#5b876e] animate-pulse"></div>
-              <span className="text-[10px] text-[#71654e] font-serif italic">Step painted with hand-sketched lines</span>
-            </div>
-          </div>
-          
-          <div className="bg-[#fcfaf4]/90 backdrop-blur-md px-5 py-2.5 rounded-2xl border border-[#e3cca1] shadow-sm flex items-center gap-4">
-            <div className="flex -space-x-1.5">
-              <div className="w-6 h-6 rounded-full bg-[#fcf1ee] border-2 border-white flex items-center justify-center text-xs shadow-sm">🌱</div>
-              <div className="w-6 h-6 rounded-full bg-[#e5ecd9] border-2 border-white flex items-center justify-center text-xs shadow-sm">✨</div>
-            </div>
-            <p className="text-xs font-semibold text-[#544333] font-serif">
-              {stage < 4 ? (
-                <>Next: <span className="text-[#375f49] font-bold">{STAGES[stage + 1].name}</span></>
-              ) : (
-                <span className="text-[#375f49] font-bold">Forest Companion Achieved! 🍀</span>
-              )}
-            </p>
-          </div>
-        </div>
-
         {/* Global branding footer */}
-        <div className="text-center text-[#908172] font-serif text-[10px] tracking-wider italic">
+        <div className="text-center text-[#908172] font-serif text-[10px] tracking-wider italic mt-4 pt-4 border-t border-[#dfd4c5]/40 w-full z-10">
           Hand-painted watercolor canvas • Designed by Aiman • Inspired by Ghibli
         </div>
       </div>

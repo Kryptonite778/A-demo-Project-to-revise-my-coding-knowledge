@@ -46,14 +46,14 @@ export default function LoveMeter({ currentStage }: LoveMeterProps) {
   return (
     <div
       id="organic-love-meter"
-      className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md rounded-none rounded-b-2xl border-b border-rose-100/80 p-2 md:p-3 shadow-md flex flex-col justify-center gap-1 overflow-visible transition-all min-h-[80px] md:min-h-[105px] h-auto py-3 md:py-4 shrink-0 animate-fade-in"
+      className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md rounded-none rounded-b-2xl border-b border-rose-100/80 p-2 md:p-3 shadow-md flex flex-col justify-center gap-1 overflow-hidden transition-all min-h-[80px] md:min-h-[105px] h-auto py-3 md:py-4 shrink-0 animate-fade-in"
     >
       {/* Decorative Warm Ambient Glow */}
       <div className="absolute top-[-50px] right-[-50px] w-48 h-48 bg-amber-100/40 rounded-full blur-2xl pointer-events-none" />
       <div className="absolute bottom-[-50px] left-[-50px] w-48 h-48 bg-rose-100/40 rounded-full blur-2xl pointer-events-none" />
 
       {/* Header Info Panel */}
-      <div className="flex flex-row justify-between items-center gap-2 z-10 w-full select-none shrink-0">
+      <div className="flex flex-row justify-between items-center gap-2 z-10 w-full select-none shrink-0 px-2">
         <div className="flex items-center gap-1.5 min-w-0">
           <div className="p-0.5 md:p-1 bg-[#f3faf0] border border-emerald-100 rounded-lg text-emerald-700 shrink-0">
             <Heart className="fill-emerald-500 text-emerald-500 animate-pulse" size={12} />
@@ -67,16 +67,6 @@ export default function LoveMeter({ currentStage }: LoveMeterProps) {
               Watch our affection vine bloom & climb!
             </p>
           </div>
-        </div>
-
-        <div className="flex items-center gap-1 md:gap-2 bg-[#fdfafb] border border-rose-100/55 rounded-full px-1.5 py-0.5 md:px-3 md:py-1 shadow-sm shrink-0">
-          <span className="font-mono text-[8px] md:text-xs font-bold text-rose-600">
-            AFFINITY: {Math.round(progressRatio * 100)}%
-          </span>
-          <span className="text-stone-300 text-[9px]">|</span>
-          <span className="font-mono text-[7px] md:text-[11px] text-stone-500 font-medium">
-            Stage {currentStage + 1}/5
-          </span>
         </div>
       </div>
 

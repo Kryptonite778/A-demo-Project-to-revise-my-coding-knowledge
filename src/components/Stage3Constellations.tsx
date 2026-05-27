@@ -92,11 +92,6 @@ export default function Stage3Constellations({ onNext }: Stage3ConstellationsPro
             Click stars sequentially: <span className="text-[#c3922e] font-semibold">Cleft → Left → Peak → Right → Cleft</span>
           </p>
         </div>
-        <div>
-          <span className="font-display text-xs bg-[#e5ecd9] text-[#375f49] font-extrabold px-3 py-1.5 rounded-full border border-[#cbd9b5] shadow-sm">
-            {completed ? "Connected! 🍀" : `Progress: ${visited.length} / 10`}
-          </span>
-        </div>
       </div>
 
       {/* Interactive Constellation SVG Render Field */}

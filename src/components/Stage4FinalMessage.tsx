@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { Heart, Sparkles, RotateCcw, Package, Gift, HeartHandshake, X, Maximize2, Minimize2, ChevronLeft, ChevronRight } from "lucide-react";
 import { useAudio } from "../context/AudioContext";
@@ -516,17 +517,21 @@ export default function Stage4FinalMessage({ onReset }: Stage4FinalMessageProps)
                 <div className="w-full h-full relative overflow-hidden bg-stone-100 rounded-sm">
                   {/* Image Transition Engine */}
                   <AnimatePresence mode="wait">
-                    <motion.img
+                    <motion.div
                       key={selectedBox.items[selectedBoxActiveIndex].id}
-                      src={selectedBox.items[selectedBoxActiveIndex].imageSrc}
-                      alt="Polaroid detail photo"
-                      referrerPolicy="no-referrer"
                       initial={{ opacity: 0, scale: 0.98 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.98 }}
                       transition={{ duration: 0.22 }}
-                      className="w-full h-full object-cover"
-                    />
+                      className="w-full h-full"
+                    >
+                      <Image
+                        src={selectedBox.items[selectedBoxActiveIndex].imageSrc}
+                        alt="Polaroid detail photo"
+                        fill
+                        className="w-full h-full object-cover"
+                      />
+                    </motion.div>
                   </AnimatePresence>
                 </div>
 
@@ -587,10 +592,10 @@ export default function Stage4FinalMessage({ onReset }: Stage4FinalMessageProps)
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                     >
-                      <img
+                      <Image
                         src={item.imageSrc}
                         alt="Scrapbook thumb"
-                        referrerPolicy="no-referrer"
+                        fill
                         className="w-full h-full object-cover"
                       />
                     </motion.div>
@@ -628,10 +633,11 @@ export default function Stage4FinalMessage({ onReset }: Stage4FinalMessageProps)
 
             {/* Center massive imagery */}
             <div className="flex-1 w-full flex items-center justify-center relative my-3 z-10 select-none">
-              <img
+              <Image
                 src={selectedBox.items[selectedBoxActiveIndex].imageSrc}
                 alt="Fullscreen memory detail"
-                referrerPolicy="no-referrer"
+                width={800}
+                height={600}
                 className="max-w-full max-h-[290px] md:max-h-[340px] h-auto object-contain rounded-xl shadow-2xl border border-white/10"
               />
 

@@ -138,11 +138,6 @@ export default function Stage1SkippingStones({ onNext }: Stage1SkippingStonesPro
             Click on each river rock to skip it across the water of memories.
           </p>
         </div>
-        <div className="flex flex-col items-end">
-          <span className="font-display text-xs bg-[#e5ecd9] text-[#375f49] font-extrabold px-3 py-1.5 rounded-full border border-[#cbd9b5] shadow-sm uppercase tracking-wide">
-            SKIPS: {clickCount} / 5
-          </span>
-        </div>
       </div>
 
       {/* Main active water container containing the stones state */}
